@@ -136,7 +136,7 @@ async function logout() {
 
 function initialAvatar(name) {
     const letter = (name || '?').trim().charAt(0).toUpperCase() || '?';
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#16845c"/><text x="50%" y="54%" font-size="30" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-family="sans-serif">${letter.replace(/[<>&"']/g, '')}</text></svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#1a9a60"/><text x="50%" y="54%" font-size="30" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-family="sans-serif">${letter.replace(/[<>&"']/g, '')}</text></svg>`;
     return 'data:image/svg+xml,' + encodeURIComponent(svg);
 }
 
