@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7f6"><title>MoneyTrack</title><link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app-core.js"></script>
+  <script defer src="app-forms.js"></script>
+  <script defer src="app-compare.js"></script>
+  <script defer src="app-catalog.js"></script>
+  <script defer src="app.js"></script>
+  <script type="module" src="auth.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#dashboard" aria-label="MoneyTrack inicio"><span class="brand-mark">↗</span><span>Money<span class="brand-light">Track</span></span></a>
+    <div class="side-caption">GESTIÓN</div>
+    <nav class="nav-list" aria-label="Navegación principal">
+      <button class="nav-item active" data-page="dashboard"><span>◫</span>Resumen</button>
+      <button class="nav-item" data-page="history"><span>◷</span>Historial</button>
+      <button class="nav-item" data-page="products"><span>▦</span>Productos</button>
+      <button class="nav-item" data-page="recurring"><span>⟳</span>Recurrentes</button>
+      <button class="nav-item" data-page="statistics"><span>⌁</span>Estadísticas</button>
+      <button class="nav-item" data-page="categories"><span>☷</span>Categorías</button>
+      <button class="nav-item" data-page="compare"><span>⚖</span>Comparador</button>
+      <button class="nav-item" data-page="catalog"><span>⌗</span>Catálogo común</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="side-caption">TUS DATOS</div><button class="nav-item" data-page="backup"><span>⇅</span>Copias de seguridad</button><div class="side-caption" style="margin-top:14px">TU CUENTA</div><div class="account-box hidden" id="accountBox"><img id="userAvatar" class="user-avatar" alt="" referrerpolicy="no-referrer"><div class="account-text"><b id="userName"></b><small id="userEmail"></small></div></div><button class="nav-item" data-account="devices"><span>▣</span>Mis dispositivos</button><button class="nav-item" data-account="password"><span>⚿</span>Cambiar contraseña</button><button class="nav-item" data-account="logout"><span>⏻</span>Cerrar sesión</button><div class="privacy-note"><span class="privacy-dot"></span>Sincronizado con tu cuenta</div></div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar"><button class="mobile-menu" id="mobileMenu" aria-label="Abrir menú">☰</button><div class="breadcrumb" id="breadcrumb">Resumen</div><div class="top-actions"><span class="today-label" id="todayLabel"></span><button class="button primary top-add" id="addExpense">＋ <span>Nuevo gasto</span></button></div></header>
+    <div id="view" class="view"></div>
+  </main>
+</div>
+<div id="modalRoot"></div><div id="toast" class="toast" role="status"></div>
+<input id="importFile" type="file" accept=".json,application/json" hidden>
+</body></html>

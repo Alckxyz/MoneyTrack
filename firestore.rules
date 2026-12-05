@@ -1,0 +1,79 @@
+rules_version = '2';
+
+// Reglas de Firestore de MoneyTrack.
+// Este archivo es solo una copia de referencia: para que se apliquen hay que
+// pegarlas en Firebase Console > Firestore Database > Reglas > Publicar.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    // Campos válidos de un producto del catálogo
+    function validCatalogItem(d) {
+      return d.name is string && d.name.size() > 0 && d.name.size() <= 120
+        && d.price is number && d.price >= 0
+        && d.quantity is number && d.quantity > 0
+        && d.unit is string && d.unit.size() <= 10
+        && d.store is string && d.store.size() <= 80
+        && d.categoryName is string && d.categoryName.size() <= 60
+        && d.note is string && d.note.size() <= 200;
+    }
+
+    // =========================
+    // Catálogo común de productos
+    // =========================
+    match /catalog/{itemId} {
+      // Lo ven todos los que iniciaron sesión
+      allow read: if signedIn();
+
+      allow create: if signedIn()
+        && request.resource.data.ownerId == request.auth.uid
+        && validCatalogItem(request.resource.data);
+
+      // Solo el dueño, y no puede pasarle el producto a otra persona
+      allow update: if signedIn()
+        && resource.data.ownerId == request.auth.uid
+        && request.resource.data.ownerId == request.auth.uid
+        && validCatalogItem(request.resource.data);
+
+      allow delete: if signedIn()
+        && resource.data.ownerId == request.auth.uid;
+    }
+
+    // =========================
+    // Datos por usuario (privados)
+    // =========================
+    match /users/{userId} {
+      // Presupuesto y configuración: solo el dueño
+      allow read, write: if isOwner(userId);
+
+      // Gastos, recurrentes y categorías: solo el dueño
+      match /products/{itemId} {
+        allow read, write: if isOwner(userId);
+      }
+      match /recurring/{itemId} {
+        allow read, write: if isOwner(userId);
+      }
+      match /categories/{itemId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // "Mis dispositivos": navegadores de confianza
+      match /devices/{deviceId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Huella de la contraseña de primer acceso
+      match /security/{docId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+  }
+}
